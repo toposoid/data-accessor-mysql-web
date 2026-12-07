@@ -14,7 +14,8 @@ RUN apt-get update \
 && sbt playUpdateSecret 1> /dev/null \
 && sbt dist \
 && cd /app/data-accessor-mysql-web/target/universal \
-&& unzip -o data-accessor-mysql-web-0.7-SNAPSHOT.zip
+&& unzip -o data-accessor-mysql-web-0.7-SNAPSHOT.zip \
+&& mkdir -p /tmp/share
 
 COPY ./docker-entrypoint.sh /app/
 ENTRYPOINT ["/app/docker-entrypoint.sh"]

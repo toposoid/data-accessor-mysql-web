@@ -16,3 +16,4 @@ project/project
 metals.sbt
 .bloop
 docker-compose-dev.yml
+*.pem
