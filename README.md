@@ -3,7 +3,7 @@ This is a WEB API that works as a microservice within the Toposoid project.
 Toposoid is a knowledge base construction platform.(see [Toposoid　Root Project](https://github.com/toposoid/toposoid.git))
 This microservice get information from MySQL relational database. outputs the result in JSON.
 
-[![Test And Build](https://github.com/toposoid/data-accessor-mysql-web/actions/workflows/action.yml/badge.svg)](https://github.com/toposoid/data-accessor-mysql-web/actions/workflows/action.yml)
+[![Test And Build](https://github.com/toposoid/data-accessor-mysql-web/actions/workflows/action-main.yml/badge.svg)](https://github.com/toposoid/data-accessor-mysql-web/actions/workflows/action-main.yml)
 
 ## Dependency in toposoid Project
 
@@ -24,7 +24,7 @@ The first startup takes a long time until docker pull finishes.
 - Execute the following on the Docker host.
 ```bash
 #ex1 add data
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /data-accessor-mysql-web/ {print $1}') bash -c "cd /app/data-accessor-mysql-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
+TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /data-accessor-mysql-web/ {print $1}') bash -c "cd /app/data-accessor-mysql-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
     "stateId": 1,
     "documentId": "faf98dd2-eb6e-11ef-855d-acde48001122",
     "originalFilename": "DOCUMENT_FOR_TEST.pdf",
@@ -33,7 +33,7 @@ TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /
 ```
 ```bash
 #ex2 get data
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /data-accessor-mysql-web/ {print $1}') bash -c "cd /app/data-accessor-mysql-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
+TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /data-accessor-mysql-web/ {print $1}') bash -c "cd /app/data-accessor-mysql-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
     "stateId": 1,
     "documentId": "faf98dd2-eb6e-11ef-855d-acde48001122",
     "originalFilename": "",
