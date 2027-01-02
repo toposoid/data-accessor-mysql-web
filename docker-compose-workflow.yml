@@ -1,22 +1,22 @@
 version: '3'
 services:
   data-accessor-mysql-web:
-    image: data-accessor-mysql-web:0.7-SNAPSHOT
+    image: data-accessor-mysql-web:0.7
     tty: true
     environment:
       - PRIVATE_IP_ADDRESS=data-accessor-mysql-web
       - TOPOSOID_RDB_HOST=mysql
       - TOPOSOID_RDB_URL=jdbc:mysql://mysql/toposoiddb?serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
       - PLAY_HTTP_PORT=9016
-      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
-      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015
     ports:
       - 9016:9016
     depends_on:
       - mysql
       - data-accessor-redis-web
     volumes:
-      - keyshare:/tmp/share    
+      - keyshare:/tmp/share
 
   mysql:
     image: mysql:8.0.37
@@ -36,7 +36,7 @@ services:
       - "6379:6379"
 
   data-accessor-redis-web:
-    image: toposoid/data-accessor-redis-web:0.7-SNAPSHOT
+    image: toposoid/data-accessor-redis-web:0.7
     environment:
       - PRIVATE_IP_ADDRESS=data-accessor-redis-web
       - TOPOSOID_IN_MEMORY_DB_HOST=redis
@@ -47,7 +47,7 @@ services:
     depends_on:
       - redis
     volumes:
-      - keyshare:/tmp/share     
+      - keyshare:/tmp/share
 
 volumes:
   keyshare:
