@@ -1,4 +1,4 @@
-FROM toposoid/toposoid-scala-lib-base:0.7-SNAPSHOT
+FROM toposoid/toposoid-scala-lib-base:0.7
 
 WORKDIR /app
 ARG TARGET_BRANCH
@@ -14,7 +14,7 @@ RUN apt-get update \
 && sbt playUpdateSecret 1> /dev/null \
 && sbt dist \
 && cd /app/data-accessor-mysql-web/target/universal \
-&& unzip -o data-accessor-mysql-web-0.7-SNAPSHOT.zip \
+&& unzip -o data-accessor-mysql-web-0.7.zip \
 && mkdir -p /tmp/share
 
 COPY ./docker-entrypoint.sh /app/
